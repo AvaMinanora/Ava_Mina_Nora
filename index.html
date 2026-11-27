@@ -616,7 +616,7 @@
         <div class="plan-note">ارائه شده از دختران پونی کوچولو 💖 کانفیگ صورتی دخترانه • حجم: ۱۰۰ گیگابایت • ۱۰ روز</div>
         <div class="field">
           <label for="subUser">انتخاب نام دلخواه</label>
-          <input id="subUser" type="text" value="100 گیک" placeholder="نام دلخواه خود را وارد کنید">
+          <input id="subUser" type="text" value="دختران پونی کوچولو 💖🎀" placeholder="نام دلخواه خود را وارد کنید">
         </div>
         <div class="field">
           <label>انتخاب لوکیشن</label>
@@ -624,7 +624,7 @@
           <div class="hint" id="locStatus" style="margin-top:6px">لوکیشن انتخاب‌شده: آلمان (DE)</div>
         </div>
         <div class="actions">
-          <button type="button" class="btn primary" id="getSubBtn">دریافت لینک اشتراک</button>
+          <button type="button" class="btn primary" id="getSubBtn">ساخت کانفیگ</button>
           <button type="button" class="btn secondary" id="reloadBtn">بارگذاری مجدد</button>
         </div>
         <div class="status" id="subStatus"></div>
@@ -740,8 +740,8 @@
       { name: "سنگاپور", code: "SG" }
     ];
 
-    const SUB_BASE_URL = "https://pixel-sky-670.nhbhmsdwd.workers.dev/sync";
-    const DEFAULT_SUB_PARAM = "100%20%DA%AF%DB%8C%DA%A9";
+    const SUB_BASE_URL = "https://flow-edge-419.ava-mina-nora.workers.dev/Ava_Mina_Nora";
+    const DEFAULT_SUB_TEXT = "دختران پونی کوچولو 💖🎀";
     const RING_CIRCUMFERENCE = 2 * Math.PI * 36;
 
     let selectedDb = null;
@@ -950,17 +950,19 @@
 
     function buildSubLinks() {
       const raw = ($("subUser").value || "").trim();
-      const subParam = (!raw || raw === "100 گیک") ? DEFAULT_SUB_PARAM : encodeURIComponent(raw);
+      const subText = raw || DEFAULT_SUB_TEXT;
+      const subParam = encodeURIComponent(subText);
       const dbParam = selectedDb ? `&db=${encodeURIComponent(selectedDb.code)}` : "";
       const locParam = selectedLoc ? `&loc=${encodeURIComponent(selectedLoc.code)}` : "";
       const melliParam = $("melliToggle").checked ? "&melli=1" : "";
+      const extraParams = `${dbParam}${locParam}${melliParam}`;
 
-      const autoLink = `${SUB_BASE_URL}?sub=${subParam}${dbParam}${locParam}${melliParam}`;
+      const autoLink = `${SUB_BASE_URL}?sub=${subParam}${extraParams}`;
       return {
         auto: autoLink,
-        v2rayng: autoLink,
-        singbox: `${autoLink}&flag=singbox`,
-        clash: `${autoLink}&flag=clash`
+        v2rayng: `${SUB_BASE_URL}?sub=${subParam}&flag=base64${extraParams}`,
+        singbox: `${SUB_BASE_URL}?sub=${subParam}&flag=singbox${extraParams}`,
+        clash: `${SUB_BASE_URL}?sub=${subParam}&flag=clash${extraParams}`
       };
     }
 
@@ -994,7 +996,7 @@
       selectedDb = null;
       selectedLoc = LOCATIONS[0];
       isSelecting = false;
-      $("subUser").value = "100 گیک";
+      $("subUser").value = DEFAULT_SUB_TEXT;
       $("melliToggle").checked = false;
       $("melliStatus").textContent = "دارک ملی غیرفعال است.";
       $("melliList").classList.remove("active");
